@@ -11,8 +11,9 @@ if (name !== undefined) {
   let w = 0;
   let lineHas = false; // a non-blank byte has been seen on this line
   let pending = false; // a blank run after content, kept only if more content follows
+  const n = buf.length;
 
-  for (let i = 0; i < buf.length; i++) {
+  for (let i = 0; i < n; i++) {
     const b = buf[i];
     if (b > 0x20) {
       // Fast path: ordinary byte (incl. UTF-8 multibyte bytes, all >= 0x80).
